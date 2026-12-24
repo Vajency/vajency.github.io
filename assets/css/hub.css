@@ -1,11 +1,81 @@
 /* itus gacha hub / hub home page */
 
 .hub-hero {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: clamp(42px, 7vw, 76px) 0 clamp(26px, 4vw, 40px);
+  overflow: hidden;
   text-align: center;
+}
+
+.hub-hero > *:not(.hub-bg) {
+  position: relative;
+  z-index: 1;
+}
+
+.hub-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.13;
+  pointer-events: none;
+}
+
+.hub-bg-runner {
+  position: absolute;
+  bottom: clamp(6px, 1.6vw, 18px);
+  left: 4%;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  animation: yarn-run 9s ease-in-out infinite alternate;
+}
+
+.hub-bg-cat {
+  display: block;
+  width: 84px;
+  height: 84px;
+  image-rendering: pixelated;
+  animation: yarn-bob 0.45s ease-in-out infinite alternate;
+}
+
+.hub-bg-ball {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 190, 220, 0.95) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(-45deg, rgba(255, 226, 150, 0.9) 0 2px, transparent 2px 7px),
+    #ff7eb6;
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.35);
+  animation: yarn-spin 1.4s linear infinite;
+}
+
+@keyframes yarn-run {
+  0% {
+    left: 4%;
+  }
+  100% {
+    left: calc(100% - 150px);
+  }
+}
+
+@keyframes yarn-bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes yarn-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .hub-cat-stage {
@@ -255,7 +325,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hub-cat,
-  .hub-cat-shadow {
+  .hub-cat-shadow,
+  .hub-bg-runner,
+  .hub-bg-cat,
+  .hub-bg-ball {
     animation: none;
   }
 }
