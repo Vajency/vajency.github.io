@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>card maker / itu's bot</title>
+  <meta name="description" content="a little android helper that draws shape layers from a card.json onto a blank epic seven profile card. early shapes-only build, free and open source.">
+  <meta name="theme-color" content="#07101f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itu's bot">
+  <meta property="og:title" content="card maker / itu's bot">
+  <meta property="og:description" content="draws shape layers from a card.json onto a blank epic seven profile card on android. text layers are still on the way.">
+  <meta property="og:url" content="https://vajency.github.io/card-maker/">
+  <meta property="og:image" content="https://vajency.github.io/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://vajency.github.io/card-maker/">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/img/icon.png">
+  <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="itu's bot home">
+        <img src="/assets/img/mascot.svg" width="30" height="30" alt="">
+        <span>itu's bot</span>
+      </a>
+      <nav class="site-nav" aria-label="main">
+        <a href="/">home</a>
+        <a href="/pc-macro/">pc macro</a>
+        <a href="/android-macro/">android macro</a>
+        <a href="/card-maker/" class="is-active" aria-current="page">card maker</a>
+      </nav>
+      <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="toggle cafe jazz music" data-state="off">
+        <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="music-label">music off</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="site-main" id="main">
+    <section class="page-hero wrap rise">
+      <a class="back-link" href="/">&larr; back to all apps</a>
+      <p class="eyebrow">card maker / android</p>
+      <h1>card maker for android</h1>
+      <p class="lead">a new little helper for your epic seven profile card. it reads a card.json and draws the shape layers for you. text layers are still on the way.</p>
+      <div class="download-row">
+        <a class="btn btn-primary" href="https://github.com/Vajency/Epic-Seven-Custom-Card-Maker/releases/download/v1/ItuCards.apk" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          download for android
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/Vajency/Epic-Seven-Custom-Card-Maker/releases" target="_blank" rel="noopener">all releases</a>
+      </div>
+      <p class="meta-row">
+        <span>v1</span><span>.apk</span><span>843 kb</span><span>android 8.0+</span><span>shapes only for now</span><span>updated dec 24, 2026</span>
+      </p>
+    </section>
+
+    <div class="detail-layout wrap">
+      <div class="detail-main">
+        <section class="panel" aria-labelledby="card-what">
+          <h2 id="card-what">what it does</h2>
+          <p>this is a very early build. it takes a <code>card.json</code> and draws its shape layers onto a blank profile card in epic seven on android. text layers are skipped for now, so think of it as shapes first.</p>
+          <ul class="feature-grid">
+            <li>
+              <strong>shapes only</strong>
+              draws the shape layers from your card.json. text layers are skipped for now.
+            </li>
+            <li>
+              <strong>test layer first</strong>
+              press test 1 to drop a black square over the whole card, so you can check the fit before the cat draws anything else.
+            </li>
+            <li>
+              <strong>stop + resume</strong>
+              while drawing, the cat in the bottom left is stop. undo the unfinished layer, then press start to pick up from there.
+            </li>
+            <li>
+              <strong>made for 2340x1080</strong>
+              positions are built in for that screen shape. other phones can use opts &gt; calibrate with the colour view open.
+            </li>
+          </ul>
+        </section>
+
+        <section class="panel" aria-labelledby="card-how">
+          <h2 id="card-how">how to use</h2>
+          <ol class="steps">
+            <li>turn on <strong>accessibility</strong> for the app. on android 13 or newer, open app info, tap the three dot menu, and choose allow restricted settings first.</li>
+            <li>import a card. <code>test-card.json</code> is a four layer one you can try.</li>
+            <li>press <strong>start the cat</strong>, open a blank card on the shapes tab, and press <strong>test 1</strong>.</li>
+            <li>the test layer is a black square covering the whole card. press <strong>start</strong> again and the cat draws the rest of the layers.</li>
+            <li>while it draws, the cat in the bottom left is <strong>stop</strong>. after a stop, undo the unfinished layer and press <strong>start</strong> to continue.</li>
+          </ol>
+        </section>
+
+        <section class="panel" aria-labelledby="card-fix">
+          <h2 id="card-fix">if something lands wrong</h2>
+          <ul class="tick-list">
+            <li><strong>shape is off to one side after resizing?</strong> untick arrows grow both sides and try again on a blank card.</li>
+            <li><strong>taps getting missed?</strong> tick slow phone mode.</li>
+            <li><strong>on a different phone?</strong> positions are built for a 2340x1080-shaped screen. use opts &gt; calibrate with the colour view open.</li>
+          </ul>
+        </section>
+
+        <section class="panel" aria-labelledby="card-credits">
+          <h2 id="card-credits">credits + notes</h2>
+          <p>cat art, look, and the gesture approach come from itu's bot (mit). the card.json format and shape start sizes come from e7gear/e7-profilecard; none of its code or images are included.</p>
+          <p>unofficial fan tool. automating the game may break its rules, so use it at your own risk. epic seven belongs to smilegate.</p>
+        </section>
+      </div>
+
+      <aside class="detail-aside" aria-label="card maker quick look">
+        <div class="quick">
+          <h2>quick look</h2>
+          <dl>
+            <dt>version</dt><dd>v1</dd>
+            <dt>platform</dt><dd>android 8.0+</dd>
+            <dt>size</dt><dd>843 kb</dd>
+            <dt>license</dt><dd>mit</dd>
+            <dt>updated</dt><dd>dec 24, 2026</dd>
+          </dl>
+          <a class="btn btn-primary" href="https://github.com/Vajency/Epic-Seven-Custom-Card-Maker/releases/download/v1/ItuCards.apk" target="_blank" rel="noopener">download for android</a>
+          <div class="quick-links">
+            <a href="https://github.com/Vajency/Epic-Seven-Custom-Card-Maker/releases" target="_blank" rel="noopener">all releases</a>
+            <a href="https://github.com/Vajency/Epic-Seven-Custom-Card-Maker" target="_blank" rel="noopener">source on github</a>
+            <a href="https://discord.gg/EpUtBnFBbg" target="_blank" rel="noopener">join the discord</a>
+            <a href="https://www.youtube.com/@vajenc" target="_blank" rel="noopener">youtube channel</a>
+          </div>
+          <p class="quick-note">shapes only for now. text layers are coming later.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>made with care (and a lot of coffee) by vajency / unofficial fan tools for epic seven</p>
+      <div class="footer-links">
+        <a href="https://github.com/Vajency" target="_blank" rel="noopener">github</a>
+        <a href="https://discord.gg/EpUtBnFBbg" target="_blank" rel="noopener">discord</a>
+        <a href="https://www.youtube.com/@vajenc" target="_blank" rel="noopener">youtube</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>
