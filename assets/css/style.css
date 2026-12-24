@@ -1376,9 +1376,11 @@ code,
   transition: color 0.18s ease;
 }
 
-.footer-links a::before {
-  content: "/";
-  color: #3e5e88;
+.footer-links a svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  opacity: 0.9;
 }
 
 .footer-links a:hover {
