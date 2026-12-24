@@ -215,7 +215,7 @@
 }
 
 .hub-panel {
-  width: min(100%, 900px);
+  width: min(100%, 1000px);
   margin: 14px auto 0;
   padding: 22px;
   border: 1px solid var(--line-soft);
