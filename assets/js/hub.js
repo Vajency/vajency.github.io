@@ -16,6 +16,10 @@
     if (msg) msg.textContent = text || "";
   }
 
+  // epic seven starts open so the page feels full on first load
+  panel.hidden = false;
+  pickE7.setAttribute("aria-expanded", "true");
+
   pickE7.addEventListener("click", function () {
     var open = panel.hidden;
     panel.hidden = !open;
