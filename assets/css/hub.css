@@ -468,3 +468,113 @@
     animation: rgb-turn 4s linear infinite, rgb-glow 4s linear infinite !important;
   }
 }
+
+/* what users are saying: two small pixel cats with speech bubbles */
+.hub-hero .hub-says-title {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+  opacity: 0.9;
+}
+
+.hub-hero .hub-say {
+  position: absolute;
+  top: 84px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 340px;
+  margin: 0;
+}
+
+.hub-hero .hub-say-left {
+  left: 0;
+}
+
+.hub-hero .hub-say-right {
+  right: 0;
+  flex-direction: row-reverse;
+}
+
+.hub-say-cat {
+  display: block;
+  width: 84px;
+  height: 84px;
+  flex: none;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+}
+
+.hub-say-left .hub-say-cat {
+  animation: say-bob 2.8s ease-in-out infinite;
+}
+
+.hub-say-right .hub-say-cat {
+  animation: say-bob 3.2s ease-in-out infinite;
+}
+
+@keyframes say-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.hub-bubble {
+  position: relative;
+  margin: 0;
+  padding: 10px 13px;
+  border: 1px solid #31598d;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(19, 45, 80, 0.92), rgba(11, 27, 50, 0.92));
+  color: #dbe7ff;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.hub-bubble::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  background: #10284a;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.hub-say-left .hub-bubble::before {
+  left: -6px;
+  border-left: 1px solid #31598d;
+  border-bottom: 1px solid #31598d;
+}
+
+.hub-say-right .hub-bubble::before {
+  right: -6px;
+  border-right: 1px solid #31598d;
+  border-top: 1px solid #31598d;
+}
+
+@media (max-width: 1100px) {
+  .hub-hero .hub-says-title,
+  .hub-hero .hub-say {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-say .hub-say-cat {
+    animation: say-bob 2.8s ease-in-out infinite !important;
+  }
+}
