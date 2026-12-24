@@ -360,3 +360,111 @@
     animation: cat-shadow 2.2s ease-in-out infinite !important;
   }
 }
+
+/* tile icons */
+.hub-tile-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  margin-bottom: 6px;
+  border: 1px solid rgba(43, 79, 126, 0.55);
+  border-radius: 10px;
+  background: rgba(75, 156, 255, 0.08);
+  color: var(--cyan);
+}
+
+.hub-tile-icon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.hub-tile-tier .hub-tile-icon {
+  border-color: rgba(140, 227, 255, 0.35);
+  background: rgba(140, 227, 255, 0.08);
+  color: var(--cyan);
+}
+
+.hub-tile-heroes .hub-tile-icon {
+  border-color: rgba(255, 157, 187, 0.35);
+  background: rgba(255, 157, 187, 0.08);
+  color: #ff9dbb;
+}
+
+.hub-tile-gear .hub-tile-icon {
+  border-color: rgba(127, 224, 176, 0.35);
+  background: rgba(127, 224, 176, 0.08);
+  color: #8ce0b0;
+}
+
+/* hero kaomoji */
+.hub-face {
+  margin: 10px 0 0;
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+
+/* rgb glow on the tools tile */
+@property --rgb-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.hub-tile.hub-tile-tools,
+.hub-tile.hub-tile-tools:hover,
+.hub-tile.hub-tile-tools[aria-expanded="true"] {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(180deg, #0b2140, #071426) padding-box,
+    conic-gradient(from var(--rgb-angle), #ff4d5e, #ffb84d, #ffee4d, #4dff8a, #4dd2ff, #8a6bff, #ff4dd2, #ff4d5e) border-box;
+  animation: rgb-turn 4s linear infinite, rgb-glow 4s linear infinite;
+}
+
+.hub-tile.hub-tile-tools:hover {
+  background:
+    linear-gradient(180deg, #12305a, #0a1b36) padding-box,
+    conic-gradient(from var(--rgb-angle), #ff4d5e, #ffb84d, #ffee4d, #4dff8a, #4dd2ff, #8a6bff, #ff4dd2, #ff4d5e) border-box;
+}
+
+.hub-tile-tools .hub-tile-icon {
+  border-color: rgba(255, 214, 102, 0.4);
+  background: rgba(255, 214, 102, 0.08);
+  color: #ffd166;
+}
+
+@keyframes rgb-turn {
+  to {
+    --rgb-angle: 360deg;
+  }
+}
+
+@keyframes rgb-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 14px rgba(255, 77, 94, 0.4);
+  }
+  20% {
+    box-shadow: 0 0 16px rgba(255, 184, 77, 0.45);
+  }
+  40% {
+    box-shadow: 0 0 16px rgba(77, 255, 138, 0.4);
+  }
+  60% {
+    box-shadow: 0 0 16px rgba(77, 210, 255, 0.45);
+  }
+  80% {
+    box-shadow: 0 0 16px rgba(138, 107, 255, 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-tile.hub-tile-tools {
+    animation: rgb-turn 4s linear infinite, rgb-glow 4s linear infinite !important;
+  }
+}
