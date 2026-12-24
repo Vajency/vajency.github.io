@@ -578,3 +578,41 @@
     animation: say-bob 2.8s ease-in-out infinite !important;
   }
 }
+
+/* social links beside the say hi on discord line */
+.community-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.community-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  line-height: 1.7;
+}
+
+.community-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.community-links a:hover {
+  color: var(--cyan);
+}
+
+.community-links a svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  opacity: 0.9;
+}
