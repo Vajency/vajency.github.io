@@ -303,6 +303,13 @@
   margin-top: 22px;
 }
 
+
+.hub-tools .app-card-pc {
+  grid-column: 1 / -1;
+  width: calc((100% - 32px) / 3);
+  justify-self: center;
+}
+
 @media (max-width: 960px) {
   .hub-tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -312,6 +319,9 @@
     grid-template-columns: 1fr;
     max-width: 560px;
     margin-inline: auto;
+  }
+  .hub-tools .app-card-pc {
+    width: 100%;
   }
 }
 
