@@ -1,4 +1,4 @@
-yo
+## epic seven website tools and stuff, open source and safe apps you can use in e7
 
 ## little notes
 
