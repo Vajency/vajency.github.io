@@ -324,11 +324,23 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hub-cat,
-  .hub-cat-shadow,
-  .hub-bg-runner,
-  .hub-bg-cat,
-  .hub-bg-ball {
-    animation: none;
+  .hub-hero .hub-bg-runner {
+    animation: yarn-run 6s ease-in-out infinite alternate !important;
+  }
+
+  .hub-hero .hub-bg-cat {
+    animation: yarn-bob 0.45s ease-in-out infinite alternate !important;
+  }
+
+  .hub-hero .hub-bg-ball {
+    animation: yarn-spin 1.4s linear infinite !important;
+  }
+
+  .hub-hero .hub-cat {
+    animation: cat-dance 2.2s ease-in-out infinite !important;
+  }
+
+  .hub-hero .hub-cat-shadow {
+    animation: cat-shadow 2.2s ease-in-out infinite !important;
   }
 }
